@@ -177,14 +177,14 @@ function renderPreview() {
   const levels = C.levels;
   const subj = draft.subjects.map((s) => C.subjects[s]?.[L] ?? s).join(" · ");
   $("cf-preview").innerHTML = `<article class="entry" lang="${L}">
-  <div class="meta entry-meta"><span class="muted">${esc(levels[draft.level] ?? "")}${subj ? ` · ${esc(subj)}` : ""}</span></div>
+  <p class="crumbs">${esc(levels[draft.level] ?? "")}${subj ? ` · ${esc(subj)}` : ""}</p>
   <h1>${esc(c.title || "…")}</h1>
   <p class="tagline">${esc(c.tagline || "…")}</p>
   <figure class="entry-img"><img src="${svgUrl}" alt="${esc(draft.imageAlt[L])}" width="400" height="240"></figure>
   <div class="prose">${c.explanation.map((p) => `<p>${md(p)}</p>`).join("")}</div>
-  ${c.analogy ? `<aside class="box"><h2 class="kicker">${esc(C.analogy)}</h2><p>${md(c.analogy)}</p></aside>` : ""}
-  ${c.keyPoints.length ? `<h2>${esc(C.points)}</h2><ul class="points">${c.keyPoints.map((k) => `<li>${md(k)}</li>`).join("")}</ul>` : ""}
-  ${c.links.length ? `<h2>${esc(C.links)}</h2><ul class="links">${c.links.map((l) => (/^https:\/\//.test(l.url) ? `<li><a href="${esc(l.url)}" rel="noopener noreferrer nofollow" target="_blank">${esc(l.label || l.url)}</a></li>` : `<li>${esc(l.label)} ${esc(l.url)}</li>`)).join("")}</ul>` : ""}
+  ${c.analogy ? `<section class="entry-sec"><h2>${esc(C.analogy)}</h2><p>${md(c.analogy)}</p></section>` : ""}
+  ${c.keyPoints.length ? `<section class="entry-sec"><h2>${esc(C.points)}</h2><ul class="points">${c.keyPoints.map((k) => `<li>${md(k)}</li>`).join("")}</ul></section>` : ""}
+  ${c.links.length ? `<section class="entry-sec"><h2>${esc(C.links)}</h2><ul class="links">${c.links.map((l) => (/^https:\/\//.test(l.url) ? `<li><a href="${esc(l.url)}" rel="noopener noreferrer nofollow" target="_blank">${esc(l.label || l.url)}</a></li>` : `<li>${esc(l.label)} ${esc(l.url)}</li>`)).join("")}</ul></section>` : ""}
 </article>`;
 }
 

@@ -61,7 +61,7 @@ Everything is readable from code, free, read-only and with no account. [Is Agent
 - `content/entries/*.json`: one file per term, both languages inside. `content/img/*.svg`: its diagram. `content/subjects.json`: the topics.
 - `scripts/build-index.mjs` (`npm run index`): validates every entry and rebuilds `content/index.json`.
 - `scripts/build-site.mjs` (`npm run build`): builds `dist/` with a real HTML page per URL (readable without JavaScript) and its Markdown twin, in English at `/` and Spanish at `/es/`: home, A–Z, topics, every term, About, Contact, Privacy and Developers. Also the sitemap, `robots.txt`, `llms.txt`, the JSON API, OpenAPI, the MCP server card and an agent skill.
-- `app.js`, `style.css`: what depends on the visitor (term of the day, learned marks, A–Z filters) on top of the built pages. `contribute.js`: the /contribute/ form.
+- `app.js`, `style.css`: what depends on the visitor (term of the day, learned marks, A–Z filters) on top of the built pages. `contribute.js`: the /contribute/ form. `assets/fonts/`: Geist and Geist Mono (SIL Open Font License), served by the site itself.
 - `scripts/entry-rules.mjs`: the rules every entry follows, shared by the build, the form and `scripts/contribution.mjs` (which checks contributions sent as issues, from `.github/workflows/contribution.yml`).
 - `site/_worker.js`: the Cloudflare Pages worker. Markdown on `Accept: text/markdown` with `Vary: Accept`, `Link` headers, JSON errors and rate limits on the API, and the MCP server.
 - `.github/workflows/site.yml`: validates and builds the site on every push and pull request, and once a day so future-dated entries appear on their day.

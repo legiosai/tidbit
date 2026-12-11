@@ -5,6 +5,7 @@
   ],
   "exclude": [
     "/content/*",
+    "/fonts/*",
     "/app.js",
     "/contribute.js",
     "/entry-rules.js",

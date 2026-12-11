@@ -61,7 +61,7 @@ Todo se puede leer con código, gratis, de solo lectura y sin cuenta. [Is Agenti
 - `content/entries/*.json`: un archivo por término, con los dos idiomas adentro. `content/img/*.svg`: su diagrama. `content/subjects.json`: los temas.
 - `scripts/build-index.mjs` (`npm run index`): valida cada entrada y regenera `content/index.json`.
 - `scripts/build-site.mjs` (`npm run build`): arma `dist/` con una página HTML real por URL (se lee sin JavaScript) y su gemela en Markdown, en inglés en `/` y en castellano en `/es/`: inicio, A–Z, temas, cada término, Acerca de, Contacto, Privacidad y Desarrolladores. También el sitemap, `robots.txt`, `llms.txt`, la API JSON, OpenAPI, el server card de MCP y una skill para agentes.
-- `app.js`, `style.css`: lo que depende de quien visita (el término del día, las aprendidas, los filtros del A–Z) sobre las páginas ya armadas. `contribute.js`: el formulario de /contribute/.
+- `app.js`, `style.css`: lo que depende de quien visita (el término del día, las aprendidas, los filtros del A–Z) sobre las páginas ya armadas. `contribute.js`: el formulario de /contribute/. `assets/fonts/`: Geist y Geist Mono (SIL Open Font License), servidas por el propio sitio.
 - `scripts/entry-rules.mjs`: las reglas de cada entrada, compartidas por el build, el formulario y `scripts/contribution.mjs` (que revisa las contribuciones que llegan como issues, desde `.github/workflows/contribution.yml`).
 - `site/_worker.js`: el worker de Cloudflare Pages. Markdown con `Accept: text/markdown` y `Vary: Accept`, headers `Link`, errores en JSON y límites de uso en la API, y el servidor MCP.
 - `.github/workflows/site.yml`: valida y arma el sitio en cada push y pull request, y una vez por día para publicar las entradas con fecha futura.
