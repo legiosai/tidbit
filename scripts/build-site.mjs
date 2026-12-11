@@ -47,12 +47,12 @@ const T = {
     siteDescription: "A free bilingual dictionary of technology: AI, cloud, AWS, networks, security, data, hardware and tech companies. Every term in plain words, with an analogy, a diagram and official sources.",
     nav: { home: "Home", az: "A–Z", topics: "Topics", learned: "Learned" },
     skip: "Skip to content",
-    heroKicker: (n) => `${n} terms · English and Spanish · free`,
     heroH1: "The tech dictionary, explained simply.",
+    heroLine: "Every term in plain words, with an analogy, a diagram and official sources.", // the one sentence under the headline
     heroLead: "What is an API, a token, a data lake or a VPN? Tidbit explains technology terms in plain words for curious people who are not engineers, with an everyday analogy, a diagram and links to the official documentation. Every term exists in English and Spanish.",
     searchLabel: "Search the dictionary", searchPlaceholder: "Search a term: API, DNS, Parquet…", searchButton: "Search",
     popular: "Start with",
-    todaysPick: "Today's tidbit", todayNote: "One new term every day you visit. A new one tomorrow.",
+    todaysPick: "Today's tidbit",
     earlier: "Your previous days", dayN: "Day {n}",
     bySubject: "Browse by topic", newest: "Newest terms", allTerms: "All terms, A to Z", seeAll: "See all terms",
     read: "Read", markLearned: "Mark as learned", learned: "Learned ✓", new: "New",
@@ -80,12 +80,12 @@ const T = {
     siteDescription: "Un diccionario de tecnología gratis y bilingüe: IA, cloud, AWS, redes, seguridad, datos, hardware y empresas tech. Cada término en palabras simples, con una analogía, un diagrama y fuentes oficiales.",
     nav: { home: "Inicio", az: "A–Z", topics: "Temas", learned: "Aprendidas" },
     skip: "Saltar al contenido",
-    heroKicker: (n) => `${n} términos · castellano e inglés · gratis`,
     heroH1: "El diccionario tech, explicado fácil.",
+    heroLine: "Cada término en palabras simples, con una analogía, un diagrama y fuentes oficiales.",
     heroLead: "¿Qué es una API, un token, un data lake o una VPN? Tidbit explica términos de tecnología en palabras simples, para gente curiosa que no es ingeniera, con una analogía de todos los días, un diagrama y links a la documentación oficial. Cada término está en castellano y en inglés.",
     searchLabel: "Buscar en el diccionario", searchPlaceholder: "Buscá un término: API, DNS, Parquet…", searchButton: "Buscar",
     popular: "Para arrancar",
-    todaysPick: "El tidbit de hoy", todayNote: "Un término nuevo cada día que entrás. Mañana, otro.",
+    todaysPick: "El tidbit de hoy",
     earlier: "Tus días anteriores", dayN: "Día {n}",
     bySubject: "Por tema", newest: "Lo más nuevo", allTerms: "Todos los términos, de la A a la Z", seeAll: "Ver todos los términos",
     read: "Leer", markLearned: "Marcar como aprendida", learned: "Aprendida ✓", new: "Nueva",
@@ -180,7 +180,7 @@ function layout({ lang, p, title, description, body, page, jsonld = [], noindex 
     lang, page, total: entries.length,
     strings: {
       learned: t.learned, markLearned: t.markLearned, progress: t.progress, count1: t.count1, countN: t.countN,
-      todaysPick: t.todaysPick, todayNote: t.todayNote, dayN: t.dayN, read: t.read, levels: t.levels, levelHint: t.levelHint,
+      todaysPick: t.todaysPick, dayN: t.dayN, read: t.read, levels: t.levels, levelHint: t.levelHint,
       subjects: Object.fromEntries(Object.keys(subjects).map((s) => [s, subjLabel(lang, s)])),
       locale: t.locale,
     },
@@ -194,7 +194,8 @@ function layout({ lang, p, title, description, body, page, jsonld = [], noindex 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#07080c">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="en" href="${abs(href("en", p))}">
 <link rel="alternate" hreflang="es" href="${abs(href("es", p))}">
@@ -212,9 +213,7 @@ ${hasMarkdown ? `<link rel="alternate" type="text/markdown" href="${abs(href(lan
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 ${jsonld.map((o) => `<script type="application/ld+json">${json(o)}</script>`).join("\n")}
 </head>
@@ -222,7 +221,7 @@ ${jsonld.map((o) => `<script type="application/ld+json">${json(o)}</script>`).jo
 <a class="skip" href="#main">${esc(t.skip)}</a>
 <div class="readbar" id="readbar" aria-hidden="true"></div>
 <header class="top">
-  <a class="brand" href="${href(lang, "/")}" aria-label="Tidbit">${MARK}<span class="brand-name" aria-hidden="true">t<span class="dot-i">ı</span>db<span class="dot-i moon">ı</span>t</span></a>
+  <a class="brand" href="${href(lang, "/")}" aria-label="Tidbit">${MARK}<span class="brand-name" aria-hidden="true">tidbit</span></a>
   <nav class="top-nav" aria-label="${lang === "es" ? "Principal" : "Main"}">${navItem("home", "/")}${navItem("az", "/a-z/")}${navItem("topics", "/topics/")}${navItem("learned", "/learned/")}</nav>
   <div class="top-right">
     <span class="progress" id="progress"></span>
@@ -266,7 +265,7 @@ const MARK = `<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
 
 // ---------- shared pieces ----------
 const card = (lang, e, { hidden = false } = {}) => `<a class="card" href="${entryPath(lang, e)}" data-id="${e.id}"${hidden ? " hidden" : ""}>
-  <div class="card-img"><img src="/content/${esc(e.image)}" alt="" loading="lazy" width="400" height="240"></div>
+  ${e.image ? `<div class="card-img"><img src="/content/${esc(e.image)}" alt="" loading="lazy" width="400" height="240"></div>` : ""}
   <div class="meta">${lvl(lang, e.level)}${tagsPlain(lang, e)}</div>
   <h3>${esc(e[lang].title)}</h3>
   <p>${esc(e[lang].tagline)}</p>
@@ -280,22 +279,19 @@ const searchForm = (lang, id) => `<form class="searchbar" action="${href(lang, "
 const newestFirst = [...entries].sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : a.level - b.level || a.en.title.localeCompare(b.en.title)));
 const inSubject = (s) => entries.filter((e) => e.subjects.includes(s));
 
-function heroCard(lang, e, kicker) {
+// Today's tidbit, on the right of the home page's first screen. app.js draws the same thing for the term each
+// browser gets. A term without a diagram shows its first paragraph where the picture would be.
+function heroCard(lang, e, day) {
   const t = T[lang];
-  return `<article class="hero" data-id="${e.id}">
-  <div class="hero-copy">
-    <p class="kicker">${esc(kicker)}</p>
-    <h3 class="hero-title"><a href="${entryPath(lang, e)}">${esc(e[lang].title)}</a></h3>
-    <p class="tagline">${esc(e[lang].tagline)}</p>
-    <div class="meta">${lvl(lang, e.level)}${tags(lang, e)}</div>
-    <p class="lead">${md(e[lang].explanation[0])}</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="${entryPath(lang, e)}">${esc(t.read)} →</a>
-      <button class="btn" type="button" data-learn="${e.id}" aria-pressed="false">${esc(t.markLearned)}</button>
-    </div>
-    <p class="hero-note mono"><span class="dot" aria-hidden="true"></span>${esc(t.todayNote)}</p>
+  const c = e[lang];
+  const url = entryPath(lang, e);
+  return `<article class="today${e.image ? "" : " no-art"}" data-id="${e.id}" aria-labelledby="today-h">
+  <div class="today-head"><h2 id="today-h">${esc(t.todaysPick)}</h2><p class="today-day">${esc(day)}</p></div>
+  ${e.image ? `<a class="diagram" href="${url}" tabindex="-1"><img src="/content/${esc(e.image)}" alt="${esc(e.imageAlt[lang])}" width="400" height="240"></a>` : ""}
+  <div class="today-row">
+    <div><h3 class="today-title"><a href="${url}">${esc(c.title)}</a></h3><p class="tagline">${esc(c.tagline)}</p>${e.image ? "" : `<p class="today-lead">${md(c.explanation[0])}</p>`}</div>
+    <a class="today-read" href="${url}">${esc(t.read)} →</a>
   </div>
-  <div class="hero-img"><img src="/content/${esc(e.image)}" alt="${esc(e.imageAlt[lang])}" width="400" height="240"></div>
 </article>`;
 }
 
@@ -335,15 +331,13 @@ function homePage(lang) {
 </a>`;
   }).join("\n");
   const letters = [...new Set(sortAlpha(lang, entries).map((e) => letterOf(e[lang].title)))];
-  const body = `<section class="dict-hero">
-  <p class="kicker">${esc(t.heroKicker(entries.length))}</p>
-  <h1>${esc(t.heroH1)}</h1>
-  <p class="dict-lead">${esc(t.heroLead)}</p>
-  ${searchForm(lang, "home-q")}
-  <p class="popular"><span class="muted">${esc(t.popular)}:</span> ${starters.map((e) => `<a href="${entryPath(lang, e)}">${esc(e[lang].title)}</a>`).join(" · ")}</p>
-</section>
-<section aria-labelledby="today-h">
-  <h2 id="today-h">${esc(t.todaysPick)}</h2>
+  const body = `<section class="first">
+  <div class="dict-hero">
+    <h1>${esc(t.heroH1)}</h1>
+    <p class="dict-lead">${esc(t.heroLine)}</p>
+    ${searchForm(lang, "home-q")}
+    <p class="popular"><span class="muted">${esc(t.popular)}:</span> ${starters.map((e) => `<a href="${entryPath(lang, e)}">${esc(e[lang].title)}</a>`).join("&nbsp;· ")}</p>
+  </div>
   <div id="today-card">${heroCard(lang, fallback, `${t.new} · ${fmtDate(lang, fallback.date)}`)}</div>
 </section>
 <section id="earlier" hidden aria-labelledby="earlier-h">
@@ -483,34 +477,41 @@ function entryPages(lang) {
     const prev = sorted[i - 1], next = sorted[i + 1];
     const p = `/${e.slug}/`;
     const main = e.subjects[0];
-    const html = `<article class="entry" lang="${lang}">
-  <nav class="crumbs" aria-label="breadcrumb"><a href="${href(lang, "/a-z/")}">${esc(t.back)}</a> / <a href="${href(lang, `/topics/${main}/`)}">${esc(subjLabel(lang, main))}</a></nav>
-  <div class="meta entry-meta">${lvl(lang, e.level)}${tags(lang, e)}<span class="muted">${esc(t.published)} <time datetime="${e.date}">${esc(fmtDate(lang, e.date))}</time></span></div>
-  <h1>${esc(c.title)}</h1>
-  <p class="tagline">${esc(c.tagline)}</p>
-  <figure class="entry-img"><img src="/content/${esc(e.image)}" alt="${esc(e.imageAlt[lang])}" width="400" height="240"></figure>
-  <div class="prose">
+    // The text on the left; on the right the diagram, the facts in rows and the one button of the page.
+    const html = `<article class="entry term" lang="${lang}">
+  <div class="entry-main">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="${href(lang, "/a-z/")}">${esc(t.back)}</a> / <a href="${href(lang, `/topics/${main}/`)}">${esc(subjLabel(lang, main))}</a></nav>
+    <h1>${esc(c.title)}</h1>
+    <p class="tagline">${esc(c.tagline)}</p>
+    <div class="prose">
 ${explanation}
-  </div>
-  <aside class="box" aria-labelledby="analogy-h"><h2 class="kicker" id="analogy-h">${esc(t.analogy)}</h2><p>${analogy}</p></aside>
-  <h2>${esc(t.points)}</h2>
-  <ul class="points">
+    </div>
+    <section class="entry-sec" aria-labelledby="analogy-h"><h2 id="analogy-h">${esc(t.analogy)}</h2><p>${analogy}</p></section>
+    <section class="entry-sec"><h2>${esc(t.points)}</h2>
+    <ul class="points">
 ${points}
-  </ul>
-  <h2>${esc(t.links)}</h2>
-  <ul class="links">
-${c.links.map((l) => `    <li><a href="${esc(l.url)}" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join("\n")}
-  </ul>
-${related.length ? `  <h2>${esc(t.related)}</h2>\n  <ul class="related">${related.map((x) => `<li><a href="${entryPath(lang, x)}">${esc(x[lang].title)}</a></li>`).join("")}</ul>` : ""}
-  <div class="entry-foot">
-    <button class="btn primary" type="button" data-learn="${e.id}" aria-pressed="false">${esc(t.markLearned)}</button>
+    </ul></section>
+    <section class="entry-sec"><h2>${esc(t.links)}</h2>
+    <ul class="links">
+${c.links.map((l) => `      <li><a href="${esc(l.url)}" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join("\n")}
+    </ul></section>
+${related.length ? `    <section class="entry-sec"><h2>${esc(t.related)}</h2>\n    <ul class="related">${related.map((x) => `<li><a href="${entryPath(lang, x)}">${esc(x[lang].title)}</a></li>`).join("")}</ul></section>` : ""}
     <nav class="pager" aria-label="${esc(t.letters)}">
-      ${prev ? `<a class="btn" href="${entryPath(lang, prev)}" rel="prev">← ${esc(prev[lang].title)}</a>` : ""}
-      ${next ? `<a class="btn" href="${entryPath(lang, next)}" rel="next">${esc(next[lang].title)} →</a>` : ""}
+      ${prev ? `<a href="${entryPath(lang, prev)}" rel="prev">← ${esc(prev[lang].title)}</a>` : ""}
+      ${next ? `<a href="${entryPath(lang, next)}" rel="next">${esc(next[lang].title)} →</a>` : ""}
     </nav>
   </div>
+  <aside class="entry-aside">
+    ${e.image ? `<figure class="entry-img"><img src="/content/${esc(e.image)}" alt="${esc(e.imageAlt[lang])}" width="400" height="240"></figure>` : ""}
+    <dl class="facts">
+      <div><dt>${esc(t.level)}</dt><dd>${lvl(lang, e.level)}</dd></div>
+      <div><dt>${esc(t.topicsTitle)}</dt><dd>${tags(lang, e)}</dd></div>
+      <div><dt>${esc(t.published)}</dt><dd><time datetime="${e.date}">${esc(fmtDate(lang, e.date))}</time></dd></div>
+    </dl>
+    <button class="btn primary" type="button" data-learn="${e.id}" aria-pressed="false">${esc(t.markLearned)}</button>
+  </aside>
 </article>
-${more.length ? `<section class="entry more" aria-labelledby="more-h"><h2 id="more-h">${esc(t.more)} ${esc(subjLabel(lang, main))}</h2>${grid(lang, more)}</section>` : ""}`;
+${more.length ? `<section class="more" aria-labelledby="more-h"><h2 id="more-h">${esc(t.more)} ${esc(subjLabel(lang, main))}</h2>${grid(lang, more)}</section>` : ""}`;
     const ld = [{
       "@context": "https://schema.org", "@type": "DefinedTerm", "@id": `${abs(href(lang, p))}#term`,
       name: c.title, alternateName: e.aliases[lang].length ? e.aliases[lang] : undefined, description: c.tagline,

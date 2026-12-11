@@ -115,7 +115,7 @@
     ? `<a class="tag" href="${base}/topics/${s}/">${esc(S.subjects[s] ?? s)}</a>`
     : `<span class="tag">${esc(S.subjects[s] ?? s)}</span>`).join("");
   const card = (e) => `<a class="card" href="${e[lang].url}" data-id="${e.id}">
-    <div class="card-img"><img src="${e.image}" alt="" loading="lazy" width="400" height="240"></div>
+    ${e.image ? `<div class="card-img"><img src="${e.image}" alt="" loading="lazy" width="400" height="240"></div>` : ""}
     <div class="meta">${lvl(e.level)}${tags(e, false)}</div>
     <h3>${esc(e[lang].title)}</h3><p>${esc(e[lang].tagline)}</p></a>`;
   async function paintToday() {
@@ -127,20 +127,14 @@
     const e = pickOfTheDay(list, days);
     const allDays = normalizeDays(load(STORE.days, {}));
     const c = e[lang];
-    document.getElementById("today-card").innerHTML = `<article class="hero" data-id="${e.id}">
-  <div class="hero-copy">
-    <p class="kicker">${esc(fmt(S.dayN, { n: Object.keys(allDays).length }))} · ${esc(fmtDate(todayISO()))}</p>
-    <h3 class="hero-title"><a href="${c.url}">${esc(c.title)}</a></h3>
-    <p class="tagline">${esc(c.tagline)}</p>
-    <div class="meta">${lvl(e.level)}${tags(e, true)}</div>
-    <p class="lead">${md(c.lead)}</p>
-    <div class="hero-actions">
-      <a class="btn primary" href="${c.url}">${esc(S.read)} →</a>
-      <button class="btn" type="button" data-learn="${e.id}" aria-pressed="false">${esc(S.markLearned)}</button>
-    </div>
-    <p class="hero-note mono"><span class="dot" aria-hidden="true"></span>${esc(S.todayNote)}</p>
+    // The same markup as heroCard() in scripts/build-site.mjs. Without a diagram, the first paragraph takes its place.
+    document.getElementById("today-card").innerHTML = `<article class="today${e.image ? "" : " no-art"}" data-id="${e.id}" aria-labelledby="today-h">
+  <div class="today-head"><h2 id="today-h">${esc(S.todaysPick)}</h2><p class="today-day">${esc(fmt(S.dayN, { n: Object.keys(allDays).length }))} · ${esc(fmtDate(todayISO()))}</p></div>
+  ${e.image ? `<a class="diagram" href="${c.url}" tabindex="-1"><img src="${e.image}" alt="${esc(c.imageAlt)}" width="400" height="240"></a>` : ""}
+  <div class="today-row">
+    <div><h3 class="today-title"><a href="${c.url}">${esc(c.title)}</a></h3><p class="tagline">${esc(c.tagline)}</p>${e.image ? "" : `<p class="today-lead">${md(c.lead)}</p>`}</div>
+    <a class="today-read" href="${c.url}">${esc(S.read)} →</a>
   </div>
-  <div class="hero-img"><img src="${e.image}" alt="${esc(c.imageAlt)}" width="400" height="240"></div>
 </article>`;
     const byId = new Map(list.map((x) => [x.id, x]));
     const earlier = Object.keys(allDays).filter((d) => d < todayISO()).sort().reverse()
