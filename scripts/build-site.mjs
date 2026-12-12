@@ -118,6 +118,11 @@ const md = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*(
 const prefix = (lang) => (lang === "es" ? "/es" : "");
 const href = (lang, p = "/") => prefix(lang) + p;
 const abs = (p) => SITE + p;
+// The share image of each language, with a hash of its bytes: a network that kept the old picture fetches the new one.
+const ogImage = Object.fromEntries(await Promise.all(LANGS.map(async (lang) => {
+  const png = await readFile(path.join(root, "assets", `og-${lang}.png`));
+  return [lang, `/og-${lang}.png?v=${createHash("sha256").update(png).digest("hex").slice(0, 10)}`];
+})));
 const entryPath = (lang, e) => href(lang, `/${e.slug}/`);
 const subjLabel = (lang, id) => subjects[id]?.[lang] ?? id;
 const fmtDate = (lang, iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(T[lang].locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -208,7 +213,7 @@ ${hasMarkdown ? `<link rel="alternate" type="text/markdown" href="${abs(href(lan
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="${t.ogLocale}">
-<meta property="og:image" content="${abs(`/og-${lang}.png`)}">
+<meta property="og:image" content="${abs(ogImage[lang])}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
