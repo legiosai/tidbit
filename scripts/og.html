@@ -1,65 +1,76 @@
 <!doctype html>
-<!-- Draws the share images (assets/og-en.png, assets/og-es.png, 1200x630) on a canvas with the site's fonts.
+<!-- Draws the share images (assets/og-en.png, assets/og-es.png, 1200x630) on a canvas, in the site's look: a black page,
+     white ink and Geist. The home's headline and its one sentence on the left, one of the dictionary's diagrams on the
+     right, the mark and the address at the bottom. Every page of a language shares its image.
      Serve the repo root (python3 -m http.server) and open /scripts/og.html: each image shows up with a download link.
-     Only needed when the brand or the tagline change; the PNGs are committed. -->
+     A headless browser can read the same PNGs from window.ogImages once the title is "ready".
+     Only needed when the look, the headline or the sentence change; the PNGs are committed. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Tidbit share images</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<style>body { background: #222; color: #eee; font: 14px system-ui; padding: 20px } canvas { display: block; width: 600px; margin: 12px 0 4px }</style>
+<style>
+@font-face { font-family: "Geist"; src: url("/assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+body { background: #111; color: #eee; font: 14px system-ui; padding: 20px }
+canvas { display: block; width: 600px; margin: 12px 0 4px; border: 1px solid #333 }
+</style>
 </head>
 <body>
 <div id="out"></div>
 <script>
+// The home's headline and the sentence under it (heroH1 and heroLine in scripts/build-site.mjs), broken where they read best.
 const COPY = {
-  en: { h: ["The tech dictionary,", "explained simply."], sub: "AI, cloud, networks, security, data and more · English and Spanish · free" },
-  es: { h: ["El diccionario tech,", "explicado fácil."], sub: "IA, cloud, redes, seguridad, datos y más · castellano e inglés · gratis" },
+  en: { h: ["The tech dictionary,", "explained simply."], line: ["Every term in plain words, with an analogy,", "a diagram and official sources."] },
+  es: { h: ["El diccionario tech,", "explicado fácil."], line: ["Cada término en palabras simples,", "con una analogía, un diagrama y fuentes oficiales."] },
 };
-async function draw(lang) {
+const DIAGRAM = "/content/img/2026-10-14-dns.svg";
+// The values of style.css.
+const C = { bg: "#000000", ink: "#ffffff", text2: "#a1a1a1", line: "#262626", paper: "#f3efe6" };
+const W = 1200, H = 630, LEFT = 72, RIGHT = 1128, MIDDLE = 270, FOOT = 584;
+
+const load = async (src) => { const img = new Image(); img.src = src; await img.decode(); return img; };
+function font(g, weight, size, track = 0) { g.font = `${weight} ${size}px Geist`; g.letterSpacing = `${track * size}px`; }
+
+async function draw(lang, mark, diagram) {
   const c = document.createElement("canvas");
-  c.width = 1200; c.height = 630;
+  c.width = W; c.height = H;
   const g = c.getContext("2d");
-  g.fillStyle = "#07080c"; g.fillRect(0, 0, 1200, 630);
-  for (const [x, y, r, col] of [[1020, 0, 560, "rgba(255,181,71,.20)"], [0, 630, 520, "rgba(185,168,255,.13)"]]) {
-    const rg = g.createRadialGradient(x, y, 0, x, y, r);
-    rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = rg; g.fillRect(0, 0, 1200, 630);
-  }
-  g.lineWidth = 1;
-  for (let x = 0; x <= 1200; x += 64) { g.strokeStyle = "rgba(90,229,241,.045)"; g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, 630); g.stroke(); }
-  for (let y = 0; y <= 630; y += 64) { g.strokeStyle = "rgba(255,181,71,.055)"; g.beginPath(); g.moveTo(0, y + .5); g.lineTo(1200, y + .5); g.stroke(); }
-  const svg = await (await fetch("/favicon.svg")).text();
-  const img = new Image();
-  img.src = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-  await img.decode();
-  g.drawImage(img, 84, 70, 140, 140);
-  // Wordmark with dotless i's and the dots drawn as the sun and the moon.
-  g.fillStyle = "#f4f2ee";
-  g.font = "800 96px 'Bricolage Grotesque'";
+  g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
   g.textBaseline = "alphabetic";
-  let x = 240; const base = 176;
-  for (const ch of "tıdbıt") {
-    const w = g.measureText(ch).width;
-    g.fillText(ch, x, base);
-    if (ch === "ı") {
-      g.fillStyle = x < 330 ? "#ffb547" : "#b9a8ff";
-      g.beginPath(); g.arc(x + w / 2, base - 84, 10, 0, Math.PI * 2); g.fill();
-      g.fillStyle = "#f4f2ee";
-    }
-    x += w - 3.6;
-  }
-  g.font = "800 76px 'Bricolage Grotesque'";
-  COPY[lang].h.forEach((line, i) => g.fillText(line, 88, 330 + i * 80));
-  g.font = "500 25px 'JetBrains Mono'";
-  g.fillStyle = "#a7adbb";
-  g.fillText(COPY[lang].sub, 90, 540);
+
+  // Right: the diagram on its paper, with the 1px line and the corners of the site's .diagram.
+  const dx = 700, dw = RIGHT - dx, dh = Math.round(dw * 0.6), dy = MIDDLE - Math.round(dh / 2);
+  g.save(); g.beginPath(); g.roundRect(dx, dy, dw, dh, 10); g.fillStyle = C.paper; g.fill(); g.clip();
+  g.drawImage(diagram, dx, dy, dw, dh); g.restore();
+  g.beginPath(); g.roundRect(dx + .5, dy + .5, dw - 1, dh - 1, 10); g.strokeStyle = C.line; g.lineWidth = 1; g.stroke();
+
+  // Left: the headline as large as fits the column, then the sentence; both centered on the diagram's line.
+  const col = dx - 44 - LEFT, { h, line: lines } = COPY[lang], ls = 26;
+  let hs = 76;
+  font(g, 600, hs, -0.05);
+  while (Math.max(...h.map((l) => g.measureText(l).width)) > col) font(g, 600, --hs, -0.05);
+  const first = Math.round(hs * 0.74), step = Math.round(hs * 1.04), gap = Math.round(hs * 0.47 + ls * 1.17), lstep = Math.round(ls * 1.42);
+  const height = first + step * (h.length - 1) + gap + lstep * (lines.length - 1) + Math.round(ls * 0.28);
+  let y = MIDDLE - Math.round(height / 2) + first;
+  font(g, 600, hs, -0.05); g.fillStyle = C.ink;
+  h.forEach((l, i) => { if (i) y += step; g.fillText(l, LEFT, y); });
+  y += gap;
+  font(g, 400, ls, -0.005); g.fillStyle = C.text2;
+  lines.forEach((l, i) => { if (i) y += lstep; g.fillText(l, LEFT, y); });
+
+  // Bottom: the mark and the name as in the header, the address on the right.
+  const name = 28, m = 42;
+  g.drawImage(mark, LEFT, Math.round(FOOT - name * 0.36 - m / 2), m, m);
+  font(g, 600, name, -0.04); g.fillStyle = C.ink; g.fillText("tidbit", LEFT + m + 10, FOOT);
+  font(g, 400, 22); g.fillStyle = C.text2; g.textAlign = "right"; g.fillText("tidbit.legios.com.ar", RIGHT, FOOT - 1); g.textAlign = "left";
   return c;
 }
+
 (async () => {
-  await Promise.all(["800 96px 'Bricolage Grotesque'", "500 25px 'JetBrains Mono'"].map((f) => document.fonts.load(f, "tıdbıt éá")));
+  await Promise.all(["600 76px Geist", "400 26px Geist"].map((f) => document.fonts.load(f, "éá")));
+  const [mark, diagram] = await Promise.all([load("/favicon.svg"), load(DIAGRAM)]);
   for (const lang of ["en", "es"]) {
-    const c = await draw(lang);
+    const c = await draw(lang, mark, diagram);
     const a = document.createElement("a");
     a.download = `og-${lang}.png`; a.href = c.toDataURL("image/png"); a.textContent = `og-${lang}.png`;
     document.getElementById("out").append(c, a);

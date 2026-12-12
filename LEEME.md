@@ -19,7 +19,7 @@ MIT
   <img alt="Legios" src="docs/legios-claro.svg" width="132" height="43">
 </picture></a>
 
-<a href="https://tidbit.legios.com.ar/es/"><img src="assets/og-es.png" alt="Tidbit: el diccionario tech, explicado fácil. IA, cloud, redes, seguridad, datos y más, en castellano e inglés, gratis" width="720"></a>
+<a href="https://tidbit.legios.com.ar/es/"><img src="assets/og-es.png" alt="Tidbit: el diccionario tech, explicado fácil. Cada término en palabras simples, con una analogía, un diagrama y fuentes oficiales. Al lado, el diagrama de DNS." width="720"></a>
 
 </div>
 
