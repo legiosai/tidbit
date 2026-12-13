@@ -16,7 +16,8 @@ const SITE = (process.env.SITE_URL || "https://tidbit.legios.com.ar").replace(/\
 const TODAY = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 const REPO = "https://github.com/legiosai/tidbit";
 const RATE = { limit: 300, window: 60 }; // fair use per client, enforced (approximately) by site/_worker.js
-const ORG = { name: "Legios", url: "https://github.com/legiosai", city: "Rosario", region: "Santa Fe", country: "AR" };
+// One identifier for Legios on every Legios site, so search and answer engines see a single organization.
+const ORG = { id: "https://legios.com.ar/#organization", name: "Legios", url: "https://legios.com.ar/", github: "https://github.com/legiosai", city: "Rosario", region: "Santa Fe", country: "AR" };
 const LANGS = ["en", "es"];
 
 // Validate the entries and refresh content/index.json first; it exits non-zero on any problem.
@@ -302,7 +303,7 @@ function heroCard(lang, e, day) {
 
 // ---------- JSON-LD ----------
 const orgLd = () => ({
-  "@type": "Organization", "@id": `${SITE}/#legios`, name: ORG.name, url: ORG.url, sameAs: [ORG.url],
+  "@type": "Organization", "@id": ORG.id, name: ORG.name, url: ORG.url, sameAs: [ORG.github],
   description: "Legios is a small software studio from Rosario, Argentina, that builds open source tools. It makes Tidbit, a free bilingual dictionary of technology terms.",
   address: { "@type": "PostalAddress", addressLocality: ORG.city, addressRegion: ORG.region, addressCountry: ORG.country },
   contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${REPO}/issues`, availableLanguage: ["English", "Spanish"] },
@@ -311,7 +312,7 @@ const termSetLd = (lang) => ({ "@type": "DefinedTermSet", "@id": `${abs(href(lan
 const homeLd = (lang) => [{
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Tidbit", url: abs(href(lang, "/")), description: T[lang].siteDescription, inLanguage: lang, publisher: { "@id": `${SITE}/#legios` },
+    { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Tidbit", url: abs(href(lang, "/")), description: T[lang].siteDescription, inLanguage: lang, publisher: { "@id": ORG.id },
       potentialAction: { "@type": "SearchAction", target: `${abs(href(lang, "/a-z/"))}?q={search_term_string}`, "query-input": "required name=search_term_string" } },
     orgLd(),
     { ...termSetLd(lang), description: T[lang].siteDescription, hasDefinedTerm: sortAlpha(lang, entries).map((e) => ({ "@type": "DefinedTerm", name: e[lang].title, url: abs(entryPath(lang, e)) })) },
@@ -522,7 +523,7 @@ ${more.length ? `<section class="more" aria-labelledby="more-h"><h2 id="more-h">
       name: c.title, alternateName: e.aliases[lang].length ? e.aliases[lang] : undefined, description: c.tagline,
       url: abs(href(lang, p)), inLanguage: lang, image: abs(`/content/${e.image}`), datePublished: e.date,
       inDefinedTermSet: termSetLd(lang),
-      subjectOf: { "@type": "Article", headline: c.title, description: c.tagline, inLanguage: lang, datePublished: e.date, publisher: { "@id": `${SITE}/#legios`, "@type": "Organization", name: ORG.name, url: ORG.url } },
+      subjectOf: { "@type": "Article", headline: c.title, description: c.tagline, inLanguage: lang, datePublished: e.date, publisher: { "@id": ORG.id, "@type": "Organization", name: ORG.name, url: ORG.url } },
     }, crumbsLd(lang, [["Tidbit", href(lang, "/")], [subjLabel(lang, main), href(lang, `/topics/${main}/`)], [c.title, href(lang, p)]])];
     add({ lang, p, page: "entry", lastmod: e.date,
       html: layout({ lang, p, title: `${c.title}: ${c.tagline.replace(/\.$/, "")} · Tidbit`, description: c.tagline, body: html, page: "entry", ogType: "article", jsonld: ld, extraConfig: { entryId: e.id } }),
@@ -654,7 +655,7 @@ function developersPage(lang) {
   const linkify = (x) => esc(x).replace(/https:\/\/[^\s,]+[^\s,.]/g, (u) => (u.includes("<") || u.includes("&lt;") ? u : `<a href="${u}">${u}</a>`));
   add({ lang, p: "/developers/", page: "developers", lastmod: TODAY,
     html: layout({ lang, p: "/developers/", title: `${title} · Tidbit`, description, page: "developers",
-      jsonld: [{ "@context": "https://schema.org", "@type": "TechArticle", headline: title, description, url: abs(href(lang, "/developers/")), inLanguage: lang, publisher: { "@id": `${SITE}/#legios` } }],
+      jsonld: [{ "@context": "https://schema.org", "@type": "TechArticle", headline: title, description, url: abs(href(lang, "/developers/")), inLanguage: lang, publisher: { "@id": ORG.id } }],
       body: `<article class="entry page">\n<h1>${esc(title)}</h1>\n<p class="tagline">${esc(description)}</p>\n${blocks.map(([h, text, code], i) => `<section id="${ids[i]}"><h2>${esc(h)}</h2><p>${linkify(text)}</p>${code ? `<pre><code>${esc(code)}</code></pre>` : ""}</section>`).join("\n")}\n</article>` }),
     md: `# ${title}\n\n${description}\n\n${blocks.map(([h, text, code]) => `## ${h}\n\n${text}${code ? `\n\n\`\`\`\n${code}\n\`\`\`` : ""}`).join("\n\n")}\n` });
 }
