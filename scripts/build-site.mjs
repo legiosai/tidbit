@@ -568,12 +568,42 @@ const TRUST = {
       `Every entry is written in English and in Spanish as native pieces with the same content, not a literal translation. Terms have a level (basic, intermediate, advanced) and every technical term that has its own entry is linked wherever it appears, so you can follow a thread from the basics to the advanced topics. The dictionary covers ${Object.keys(subjects).map((s) => subjects[s].en).join(", ")}.`,
       "Tidbit is made by Legios, a small software studio from Rosario, Argentina, and it is open source under the MIT license. The content, the diagrams and the code live in a public GitHub repository, where anyone can suggest a new term, report a mistake or send a correction. Entries are checked against the official documentation they link to before they are published, and every external link is verified.",
       "There is no account and no tracking. To keep you coming back, the home page shows a different term every day you visit, and you can mark terms as learned; both live only in your own browser.",
+    ], faq: [
+      ["Is there a tech dictionary that explains terms simply for people who are not technical?",
+        `Tidbit is a free dictionary of technology terms that explains each one in plain words, in English and in Spanish. Every entry has a one-line definition, two to four short paragraphs, an everyday analogy, a diagram and links to official documentation. It has ${entries.length} terms on AI, AWS, cloud, networks, security, data, hardware, software and tech companies.`],
+      ["Who is Tidbit for?",
+        "Tidbit is for curious people who are not engineers, such as a nurse, a lawyer, a student or a founder. They hear words like GPU, token or Kubernetes and want to understand them in five minutes. Each term has a level (basic, intermediate or advanced) and technical words link to their own entry, so you can start from the basics."],
+      ["Is Tidbit available in Spanish?",
+        "Yes, every Tidbit entry exists in English and in Spanish. Each one is written as its own text in that language, with the same content, and is not a literal translation. English is at tidbit.legios.com.ar and Spanish at tidbit.legios.com.ar/es/."],
+      ["How do new terms get added to Tidbit?",
+        "Anyone can write a missing term with the form at tidbit.legios.com.ar/contribute/, which checks the entry as you type and sends it as a GitHub issue. The repository checks it again, and a maintainer reviews it before it is published. You write the entry in English and in Spanish, and sending it needs a free GitHub account."],
+      ["Is Tidbit free?",
+        "Yes, Tidbit is free, with no account, no cookies, no advertising and no tracking. The terms you marked as learned and the term the home page showed you each day are stored only in your own browser."],
+      ["Can I reuse Tidbit's definitions or diagrams?",
+        "Yes, the content, the diagrams and the code are open source under the MIT license, and the site asks you to link back to the entry when you show it. To read it from code there is a JSON API, a Markdown version of every page and an MCP server, all free, read-only and with no account."],
+      ["Who makes Tidbit?",
+        "Tidbit is made by Legios, a small software studio from Rosario, Argentina, that builds open source tools, founded by Sol Soletti and Valentín Torassa Colombero. The content and the code are in a public GitHub repository, where anyone can suggest a term or report a mistake."],
     ] },
     es: { title: "Acerca de Tidbit", description: "Qué es Tidbit, quién lo hace y cómo se escriben las entradas.", paras: [
       "Tidbit es un diccionario gratis de términos de tecnología para gente curiosa que no es ingeniera: una enfermera, un abogado, una estudiante, un fundador. Escuchan palabras como GPU, token, S3, HTTPS o Kubernetes y quieren entenderlas de verdad en cinco minutos. Cada término tiene una definición de una línea, de dos a cuatro párrafos cortos, una analogía de todos los días, tres o cuatro puntos para recordar, un diagrama dibujado a mano y links a la documentación oficial.",
       `Cada entrada está escrita en castellano y en inglés como textos propios con el mismo contenido, no como una traducción literal. Los términos tienen un nivel (básico, intermedio, avanzado) y cada término técnico que tiene su propia entrada se enlaza donde aparezca, así podés seguir el hilo desde lo básico hasta lo avanzado. El diccionario cubre ${Object.keys(subjects).map((s) => subjects[s].es).join(", ")}.`,
       "Tidbit lo hace Legios, un pequeño estudio de software de Rosario, Argentina, y es código abierto con licencia MIT. El contenido, los diagramas y el código están en un repositorio público de GitHub, donde cualquiera puede sugerir un término nuevo, avisar de un error o mandar una corrección. Las entradas se contrastan con la documentación oficial que enlazan antes de publicarse, y cada link externo se verifica.",
       "No hay cuentas ni rastreo. Para que tengas ganas de volver, el inicio muestra un término distinto cada día que entrás, y podés marcar términos como aprendidos; las dos cosas viven solo en tu navegador.",
+    ], faq: [
+      ["¿Hay un diccionario de tecnología en español explicado simple?",
+        `Tidbit es un diccionario de tecnología gratis, en castellano y en inglés, que explica cada término en palabras simples. Cada entrada tiene una definición de una línea, de dos a cuatro párrafos cortos, una analogía de todos los días, un diagrama y links a la documentación oficial. Tiene ${entries.length} términos de IA, AWS, cloud, redes, seguridad, datos, hardware, software y empresas tech.`],
+      ["¿Para quién es Tidbit?",
+        "Tidbit es para gente curiosa que no es ingeniera, como una enfermera, un abogado, una estudiante o un fundador. Escuchan palabras como GPU, token o Kubernetes y quieren entenderlas en cinco minutos. Cada término tiene un nivel (básico, intermedio o avanzado) y las palabras técnicas enlazan a su propia entrada, así que podés empezar por lo básico."],
+      ["¿Tidbit está en español?",
+        "Sí, cada entrada de Tidbit está en castellano y en inglés. Cada una está escrita como un texto propio en ese idioma, con el mismo contenido, y no es una traducción literal. El castellano está en tidbit.legios.com.ar/es/ y el inglés en tidbit.legios.com.ar."],
+      ["¿Cómo se agregan términos nuevos a Tidbit?",
+        "Cualquiera puede escribir un término que falta con el formulario de tidbit.legios.com.ar/es/contribute/, que revisa la entrada mientras la escribís y la manda como issue de GitHub. El repositorio la vuelve a revisar, y alguien del equipo la lee antes de publicarla. Se escribe en castellano y en inglés, y para mandarla necesitás una cuenta gratis de GitHub."],
+      ["¿Tidbit es gratis?",
+        "Sí, Tidbit es gratis y no tiene cuentas, cookies, publicidad ni rastreo. Los términos que marcaste como aprendidos y el término que te mostró el inicio cada día se guardan solo en tu navegador."],
+      ["¿Puedo reusar las definiciones o los diagramas de Tidbit?",
+        "Sí, el contenido, los diagramas y el código son abiertos, con licencia MIT, y el sitio pide que enlaces la entrada cuando la muestres. Para leerlo con código hay una API JSON, una versión Markdown de cada página y un servidor MCP, todo gratis, de solo lectura y sin cuenta."],
+      ["¿Quién hace Tidbit?",
+        "Tidbit lo hace Legios, un pequeño estudio de software de Rosario, Argentina, que hace herramientas open source, fundado por Sol Soletti y Valentín Torassa Colombero. El contenido y el código están en un repositorio público de GitHub, donde cualquiera puede sugerir un término o avisar de un error."],
     ] },
   },
   contact: {
@@ -601,17 +631,29 @@ const TRUST = {
     ] },
   },
 };
+// The questions on a trust page, as the same text in its FAQPage structured data.
+const faqLd = (lang, url, faq) => ({ "@type": "FAQPage", "@id": `${url}#faq`, isPartOf: { "@id": url }, inLanguage: lang,
+  mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
 function trustPages(lang) {
   for (const [key, v] of Object.entries(TRUST)) {
     const c = v[lang];
     const p = `/${key}/`;
+    const url = abs(href(lang, p));
+    const faq = c.faq ?? [];
     const linkify = (s) => esc(s).replace(/https:\/\/[^\s,]+[^\s,.]/g, (u) => `<a href="${u}" rel="noopener">${u}</a>`);
+    // The answers name the site's own addresses (tidbit.legios.com.ar/contribute/); each one links to its page.
+    const linkSite = (s) => esc(s).replace(/tidbit\.legios\.com\.ar(\/[a-z/-]*)?/g, (m, to) => `<a href="${to || "/"}">${m}</a>`);
+    // Each question is a section like the developers page's: a line, the question, the answer.
+    const questions = faq.length ? `\n<div id="faq">\n${faq.map(([q, a]) => `<section><h2>${esc(q)}</h2><p>${linkSite(a)}</p></section>`).join("\n")}\n</div>` : "";
     add({ lang, p, page: key, lastmod: TODAY,
       html: layout({ lang, p, title: `${c.title} · Tidbit`, description: c.description, page: key,
-        jsonld: key === "about" ? [{ "@context": "https://schema.org", "@type": "AboutPage", url: abs(href(lang, p)), name: c.title, about: { "@id": `${SITE}/#website` }, publisher: orgLd() }]
-          : key === "contact" ? [{ "@context": "https://schema.org", "@type": "ContactPage", url: abs(href(lang, p)), name: c.title, mainEntity: orgLd() }] : [],
-        body: `<article class="entry page">\n<h1>${esc(c.title)}</h1>\n<div class="prose">${c.paras.map((x) => `<p>${linkify(x)}</p>`).join("\n")}</div>\n</article>` }),
-      md: `# ${c.title}\n\n${c.paras.join("\n\n")}\n` });
+        jsonld: key === "about" ? [{ "@context": "https://schema.org", "@graph": [
+            { "@type": "AboutPage", "@id": url, url, name: c.title, about: { "@id": `${SITE}/#website` }, publisher: orgLd() },
+            ...(faq.length ? [faqLd(lang, url, faq)] : []),
+          ] }]
+          : key === "contact" ? [{ "@context": "https://schema.org", "@type": "ContactPage", url, name: c.title, mainEntity: orgLd() }] : [],
+        body: `<article class="entry page">\n<h1>${esc(c.title)}</h1>\n<div class="prose">${c.paras.map((x) => `<p>${linkify(x)}</p>`).join("\n")}</div>${questions}\n</article>` }),
+      md: `# ${c.title}\n\n${c.paras.join("\n\n")}\n${faq.map(([q, a]) => `\n## ${q}\n\n${a}\n`).join("")}` });
   }
 }
 
