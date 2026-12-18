@@ -38,7 +38,17 @@
   document.querySelectorAll("[data-lang-switch]").forEach((a) => a.addEventListener("click", () => save(STORE.lang, a.dataset.langSwitch)));
 
   // ---------- learned ----------
-  const learned = new Set(load(STORE.learned, []));
+  function readLearned(fallback = []) {
+    const ids = load(STORE.learned, fallback);
+    return new Set(Array.isArray(ids) ? ids : fallback);
+  }
+  let learned = readLearned();
+  let refreshFilters;
+  window.addEventListener("storage", (event) => {
+    if (event.key !== STORE.learned && event.key !== null) return;
+    learned = readLearned();
+    paintLearned();
+  });
   function paintLearned() {
     document.querySelectorAll("[data-id]").forEach((el) => el.classList.toggle("learned", learned.has(el.dataset.id)));
     document.querySelectorAll("[data-learn]").forEach((b) => {
@@ -58,11 +68,14 @@
       el.querySelector(".subject-progress").textContent = done ? ` · ${fmt(S.progress, { a: done, b: ids.length })}` : "";
     });
     if (cfg.page === "learned") paintLearnedPage();
+    refreshFilters?.();
   }
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-learn]");
     if (!b) return;
     const id = b.dataset.learn;
+    // A click can arrive before another tab's storage event. Keep in-memory marks if storage is blocked.
+    learned = readLearned([...learned]);
     if (learned.has(id)) learned.delete(id); else learned.add(id);
     save(STORE.learned, [...learned]);
     paintLearned();
@@ -166,7 +179,7 @@
     const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
     q.value = f.q;
     onlyNew.checked = f.onlyNew;
-    function apply() {
+    function apply(persist = true) {
       const query = norm(f.q.trim());
       let shown = 0;
       for (const li of items) {
@@ -188,7 +201,7 @@
       box.querySelectorAll("[data-subject]").forEach((b) => b.setAttribute("aria-pressed", String(f.subjects.includes(b.dataset.subject))));
       box.querySelectorAll("[data-level]").forEach((b) => b.setAttribute("aria-pressed", String(f.levels.includes(Number(b.dataset.level)))));
       clear.hidden = !(f.subjects.length || f.levels.length || f.onlyNew || f.q);
-      save(STORE.filters, { subjects: f.subjects, levels: f.levels, onlyNew: f.onlyNew });
+      if (persist) save(STORE.filters, { subjects: f.subjects, levels: f.levels, onlyNew: f.onlyNew });
       const url = new URL(location.href);
       if (f.q) url.searchParams.set("q", f.q); else url.searchParams.delete("q");
       history.replaceState(null, "", url);
@@ -205,6 +218,7 @@
     });
     q.addEventListener("input", () => { f.q = q.value; apply(); });
     onlyNew.addEventListener("change", () => { f.onlyNew = onlyNew.checked; apply(); });
+    refreshFilters = () => apply(false);
     apply();
   }
 
