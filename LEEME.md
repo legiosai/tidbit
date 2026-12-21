@@ -65,6 +65,7 @@ Todo se puede leer con código, gratis, de solo lectura y sin cuenta. [Is Agenti
 - `scripts/entry-rules.mjs`: las reglas de cada entrada, compartidas por el build, el formulario y `scripts/contribution.mjs` (que revisa las contribuciones que llegan como issues, desde `.github/workflows/contribution.yml`).
 - `site/_worker.js`: el worker de Cloudflare Pages. Markdown con `Accept: text/markdown` y `Vary: Accept`, headers `Link`, errores en JSON y límites de uso en la API, y el servidor MCP.
 - `.github/workflows/site.yml`: valida y arma el sitio en cada push y pull request, y una vez por día para publicar las entradas con fecha futura.
+- `.github/workflows/dependencies.yml`: busca vulnerabilidades conocidas en `package-lock.json` con OSV-Scanner cuando cambia y una vez por semana.
 
 ## Correr local
 
