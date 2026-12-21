@@ -65,6 +65,7 @@ Everything is readable from code, free, read-only and with no account. [Is Agent
 - `scripts/entry-rules.mjs`: the rules every entry follows, shared by the build, the form and `scripts/contribution.mjs` (which checks contributions sent as issues, from `.github/workflows/contribution.yml`).
 - `site/_worker.js`: the Cloudflare Pages worker. Markdown on `Accept: text/markdown` with `Vary: Accept`, `Link` headers, JSON errors and rate limits on the API, and the MCP server.
 - `.github/workflows/site.yml`: validates and builds the site on every push and pull request, and once a day so future-dated entries appear on their day.
+- `.github/workflows/dependencies.yml`: checks `package-lock.json` for known vulnerabilities with OSV-Scanner when it changes and once a week.
 
 ## Run it locally
 
